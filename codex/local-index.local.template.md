@@ -10,8 +10,8 @@ This file lets Codex remember local paths without putting those paths into publi
 
 ## Rules
 
-- Public files may reference repository-relative paths only.
-- Local absolute paths belong here, not in `INDEX.md`, `README.md`, `team/`, `members/`, `views/`, `workstreams/`, `handoffs/`, `risks/`, or `decisions/`.
+- Public files may reference repository-relative paths, public remote URLs, or intentionally shared execution entries in `codex/project-map.md`.
+- Private local absolute paths belong here, not in `INDEX.md`, `README.md`, `team/`, `members/`, `views/`, `workstreams/`, `handoffs/`, `risks/`, `decisions/`, `tasks/`, `projects/`, `areas/`, `calendar/`, or `references/`.
 - Use stable aliases so public files can say "see local alias `<alias>`" without exposing the path.
 - Do not store secrets, tokens, passwords, cookies, or private raw exports here.
 - If a path points to private material, describe only the minimum purpose Codex needs.
@@ -32,6 +32,7 @@ This file lets Codex remember local paths without putting those paths into publi
 - Local asset staging folders.
 - Local generated images, PDFs, logs, videos, or screenshots before sanitization.
 - Related repositories that should not be written into the public index.
+- Machine-specific versions of execution entries listed publicly in `codex/project-map.md`.
 
 ## Codex Checklist
 

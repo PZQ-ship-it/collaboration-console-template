@@ -6,7 +6,8 @@ Status: template
 ## Status
 
 - `template`: no active project schedule has been defined.
-- Activate this file only after `team/charter.md`, `team/milestones.md`, and `views/global.md` have been filled.
+- In single-person mode, use `calendar/`, `tasks/`, and `projects/` as the main schedule surface.
+- In team mode, summarize cross-owner schedule here only when it helps coordination.
 
 ## Owner Queues
 
@@ -22,4 +23,4 @@ Status: template
 ## Blocking Conditions
 
 - No project-specific blockers are defined in the template.
-- When activated, list blockers with links to `handoffs/`, `risks/`, or `decisions/`.
+- When activated, list blockers with links to `projects/`, `tasks/`, `handoffs/`, `risks/`, or `decisions/`.

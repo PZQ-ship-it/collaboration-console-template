@@ -7,6 +7,9 @@ Status: template
 
 - [ ] Confirm this repository has its own `.git` history or intended remote.
 - [ ] Confirm parent workspaces ignore this repository if it lives inside another repo.
+- [ ] Confirm the registration docs still require no more than 3 questions.
+- [ ] Confirm single-person mode does not require `codex/current-operator.local.md`.
+- [ ] Confirm `codex/project-map.md` has no private local-only paths unless the repository intentionally allows them.
 - [ ] Scan for local absolute paths, tokens, secrets, credentials, and copied raw sources.
 - [ ] Scan for source-project names or historical project facts if this template was forked from another console.
 - [ ] Confirm public-facing files use neutral owner labels unless real member names are intentionally approved.
@@ -46,7 +49,7 @@ After human confirmation of the remote name:
 ```powershell
 git init
 git add .
-git commit -m "Initial generic collaboration console template"
+git commit -m "Initial generic collaboration affairs platform"
 gh repo create <owner>/<repo> --public --source . --remote origin --push
 ```
 

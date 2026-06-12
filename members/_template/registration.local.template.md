@@ -3,11 +3,14 @@
 Updated: YYYY-MM-DD
 Status: local-only template
 
-Copy this file to `members/<member-id>/registration.local.md`.
+Copy this file to `members/<member-id>/registration.local.md` only if local/private context is useful.
 The copied file is ignored by Git and must not be committed.
-Do not commit copied template files under member directories; the tracked template should remain here under `members/_template/`.
 
-Codex should create and fill the copied file through a short interview. The member only needs to answer Codex questions.
+Public registration should already be complete after at most 3 questions:
+
+1. `member-id`
+2. public display name or role label
+3. main responsibility or default role
 
 ## Required Public Projection
 
@@ -15,20 +18,13 @@ These fields may be copied into public files after the member confirms them.
 
 - `Member ID`: `<stable-id>`
 - `Public Label`: `<team-facing label>`
-- `Primary Role`: `<main role>`
-- `Primary Responsibilities`:
-  - `<responsibility 1>`
-  - `<responsibility 2>`
-- `Can Edit Without Review`:
-  - `members/<member-id>/`
-  - `handoffs/<member-id>/`
+- `Primary Role`: `<main responsibility or default role>`
 
-## Local Operator Context
+## Optional Local Context
 
-These fields help Codex understand who is operating, but they stay local unless explicitly approved.
+These fields help Codex understand local context, but they stay local unless explicitly approved.
 
-- `Display Name Or Nickname`: `<local answer>`
-- `Preferred Address`: `<local answer>`
+- `Optional Local Notes`: `<local answer>`
 - `Current Work Focus`: `<local answer>`
 - `Available Time Window`: `<local answer>`
 - `Expected Capacity`: `<local answer>`

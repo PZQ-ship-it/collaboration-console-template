@@ -2,30 +2,54 @@
 
 Status: template
 Updated: 2026-06-12
-Scope: generic team collaboration control console
+Scope: generic collaboration affairs platform
 
 ## Role
 
-This repository is a reusable collaboration console for short-cycle projects, student teams, hackathons, research prototypes, product spikes, and other work that needs a shared operating surface.
+This repository is a reusable collaboration affairs platform. It can serve a single person, a small team, or a multi-project group.
 
-It keeps the useful mechanics from the original console: public/private layering, member registration, role placeholders, workstreams, handoffs, risks, decisions, evidence manifests, runtime notes, source sync rules, tag contracts, and repository registry.
+It keeps the useful mechanics from the original console: public/private layering, lightweight member registration, role placeholders, multi-project routing, tasks, areas, calendar views, handoffs, risks, decisions, evidence manifests, runtime notes, source sync rules, tag contracts, and repository registry.
 
 It intentionally contains no source project facts, team facts, local paths, upstream documents, credentials, private contacts, or historical decisions from the original project.
 
 ## Quick Start
 
-1. Rename or fork this repository for a new project.
-2. Replace `<project-name>`, `<repo-owner>`, `<repo-name>`, `<member-id>`, and other placeholders.
-3. Create `codex/current-operator.local.md` from `codex/current-operator.local.example.md` for the current operator.
-4. Register real members through `members/_template/`.
-5. Fill `team/charter.md`, `team/milestones.md`, `team/roles-and-capabilities.md`, and `views/global.md`.
-6. Put concrete execution work into `workstreams/`, `handoffs/`, `risks/`, and `decisions/`.
+1. Rename or fork this repository.
+2. Register the first human member with no more than 3 questions: `member-id`, public display label, and main responsibility.
+3. If there is only one human member, use single-person mode: `codex/current-operator.local.md` is optional.
+4. Use `inbox/`, `tasks/`, `projects/`, `areas/`, `calendar/`, `decisions/`, `references/`, and `codex/project-map.md` as the main operating surface.
+5. Fill `team/charter.md`, `team/milestones.md`, `team/roles-and-capabilities.md`, and `views/global.md` when team-level coordination matters.
+6. Put concrete execution work into `tasks/`, `projects/`, `workstreams/`, `handoffs/`, `risks/`, and `decisions/`.
 7. Run the privacy scan from `codex/pre-push-checklist.md` before publishing.
+
+## Modes
+
+### Single-Person Mode
+
+If exactly one human member is registered in `team/roster.md`, Codex treats that member as the default current operator.
+
+This mode is intended to replace a personal affairs repo:
+
+- `inbox/`: capture.
+- `tasks/`: actionable work.
+- `projects/`: bounded projects.
+- `areas/`: long-running responsibilities.
+- `calendar/`: deadlines and reviews.
+- `decisions/`: durable decisions.
+- `references/`: reusable context.
+- `codex/project-map.md`: execution routing.
+
+### Team Mode
+
+When multiple humans are registered, use explicit owners, `handoffs/`, `team/open-roles.md`, and optional `codex/current-operator.local.md` to prevent identity confusion.
 
 ## What This Template Preserves
 
 - Public layer plus local-only layer.
-- Identity gate for current operator and member workspaces.
+- Simple member registration with at most 3 questions.
+- Single-person default operator behavior.
+- Multi-project affairs buckets.
+- Execution map from affairs to real repositories, paths, and commands.
 - Local path index that never enters public files.
 - Evidence, runtime, source sync, and tag-scan registries.
 - Member roster and open-role separation.
@@ -43,7 +67,13 @@ It intentionally contains no source project facts, team facts, local paths, upst
 ## Entry Points
 
 - `INDEX.md`: public path index and current truth.
-- `team/charter.md`: project mission, goals, and non-goals.
+- `inbox/`: unprocessed inputs.
+- `tasks/`: actionable task pool.
+- `projects/`: bounded projects.
+- `areas/`: long-running responsibilities.
+- `calendar/`: deadlines, schedules, and reviews.
+- `references/`: reusable context and source notes.
+- `team/charter.md`: team or platform mission, goals, and non-goals.
 - `team/milestones.md`: milestone and checkpoint model.
 - `team/contracts.md`: collaboration rules and write boundaries.
 - `team/roster.md`: public member roster.
@@ -55,11 +85,12 @@ It intentionally contains no source project facts, team facts, local paths, upst
 - `members/README.md`: member registration workflow.
 - `members/_template/`: reusable member workspace template.
 - `roles/README.md`: open-role workspace guide.
-- `workstreams/README.md`: workstream record guide.
+- `workstreams/README.md`: cross-cutting or legacy workstream guide.
 - `handoffs/README.md`: handoff record guide.
 - `risks/README.md`: risk record guide.
 - `decisions/README.md`: decision record guide.
 - `evidence/manifest.md`: shareable evidence registry.
+- `codex/project-map.md`: execution environment map.
 - `codex/dual-layer-architecture.md`: public/local architecture.
 - `codex/repository-registry.md`: repository registry.
 - `codex/runtime-requirements.md`: shareable runtime requirements.
@@ -69,9 +100,13 @@ It intentionally contains no source project facts, team facts, local paths, upst
 
 ## Update Policy
 
-- Facts belong in `team/`, `workstreams/`, `decisions/`, `risks/`, or `handoffs/`.
+- New inputs start in `inbox/` unless their destination is obvious.
+- Concrete next actions belong in `tasks/`, project folders, or member workspaces.
+- Bounded efforts belong in `projects/`.
+- Long-running responsibilities belong in `areas/`.
+- Time-bound material belongs in `calendar/`.
+- Facts belong in `team/`, `projects/`, `workstreams/`, `decisions/`, `risks/`, or `handoffs/`.
 - `views/` summarizes existing facts; it should not create new facts.
-- Member-private details stay in ignored local files.
 - Local absolute paths stay in `codex/local-index.local.md`.
 - Raw evidence paths stay in `codex/evidence.local.md`.
 - Local runtime details stay in `codex/runtime.local.md`.

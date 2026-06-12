@@ -5,14 +5,25 @@ Updated: 2026-06-12
 
 ## Purpose
 
-This file is the public path index for a generic collaboration console. It records repository-relative paths and public entry points only.
+This file is the public path index for a generic collaboration affairs platform. It records repository-relative paths and public entry points only.
 
-Do not write local absolute paths, private upstream paths, raw asset paths, secrets, credentials, personal identifiers, or private member context here. Use the ignored local companion files under `codex/` for local execution context.
+Do not write private local paths, raw asset paths, secrets, credentials, sensitive personal identifiers, or private member context here. Use ignored local companion files under `codex/` for local execution context.
 
-## Core Files
+## Core Operating Buckets
+
+- `inbox/`: unprocessed inputs, links, ideas, and requests.
+- `tasks/`: actionable task pool across projects and areas.
+- `projects/`: bounded projects with goals and end conditions.
+- `areas/`: long-running responsibilities.
+- `calendar/`: deadlines, schedules, reviews, and time views.
+- `decisions/`: durable decisions and tradeoffs.
+- `references/`: reusable materials, notes, and source context.
+- `codex/project-map.md`: map from affairs/projects to execution environments.
+
+## Collaboration Files
 
 - `README.md`: repository overview and quick start.
-- `team/charter.md`: project mission and success criteria.
+- `team/charter.md`: mission and success criteria.
 - `team/milestones.md`: milestone model.
 - `team/contracts.md`: collaboration contract.
 - `team/roster.md`: public member roster.
@@ -23,12 +34,11 @@ Do not write local absolute paths, private upstream paths, raw asset paths, secr
 - `members/README.md`: member registration workflow.
 - `members/_template/`: new-member workspace template.
 - `roles/`: open-role workspaces.
-- `views/global.md`: global control view.
+- `views/global.md`: global view.
 - `views/member-codex.md`: Codex maintenance view.
-- `workstreams/`: execution workstream records.
+- `workstreams/`: cross-cutting execution records or legacy single-project workstreams.
 - `handoffs/`: cross-owner handoff records.
 - `risks/`: risk records.
-- `decisions/`: decision records.
 - `evidence/manifest.md`: public evidence registry.
 - `codex/dual-layer-architecture.md`: public/local file architecture.
 - `codex/identity-registration.md`: Codex-led registration workflow.
@@ -42,7 +52,9 @@ Do not write local absolute paths, private upstream paths, raw asset paths, secr
 ## Current Public Truth
 
 - This repository is a template.
-- No real project is active until `team/charter.md` and `views/global.md` are filled for a concrete project.
+- It supports both single-person and team use.
+- If exactly one human member is registered, that member can be treated as the default current operator.
+- No real project is active until `projects/`, `team/charter.md`, or `views/global.md` are filled for a concrete use case.
 - No real members are registered except the reusable `codex` assistant workspace.
 - No external repository relationship is assumed.
 - No upstream private source is assumed.
@@ -50,8 +62,8 @@ Do not write local absolute paths, private upstream paths, raw asset paths, secr
 
 ## Local Path Policy
 
-- Public files use repository-relative paths only.
-- Local absolute paths belong in `codex/local-index.local.md`.
+- Public files use repository-relative paths or intentionally public remote URLs.
+- Local-only paths belong in `codex/local-index.local.md`.
 - Raw evidence paths belong in `codex/evidence.local.md`.
 - Machine-specific runtime details belong in `codex/runtime.local.md`.
 - Private upstream sync notes belong in `codex/source-sync.local.md`.
@@ -59,11 +71,11 @@ Do not write local absolute paths, private upstream paths, raw asset paths, secr
 
 ## Template Activation Checklist
 
-- [ ] Replace placeholders with a concrete project name.
-- [ ] Update `team/charter.md`.
-- [ ] Update `team/milestones.md`.
-- [ ] Register real members or open roles.
-- [ ] Update `views/global.md`.
-- [ ] Add at least one `workstreams/<id>.md` when execution starts.
+- [ ] Register the first human with 3 questions or fewer.
+- [ ] Decide whether this starts in single-person mode or team mode.
+- [ ] Fill `codex/project-map.md` with the first execution entry.
+- [ ] Capture unprocessed inputs in `inbox/`.
+- [ ] Add at least one active `tasks/` item or `projects/<project-id>/`.
+- [ ] Update `team/charter.md` only if shared mission context is needed.
 - [ ] Add decisions and risks as they become real.
 - [ ] Run the scan in `codex/pre-push-checklist.md`.

@@ -5,15 +5,16 @@ Status: template
 
 ## Purpose
 
-This file records public repository relationships for the activated project. It may include GitHub owner/name, URL, visibility, default branch, public role, and sync boundary.
+This file records public repository relationships for the activated console and its projects. It may include owner/name, URL, visibility, default branch, public role, and sync boundary.
 
-Do not write local checkout paths here. Put local paths in `codex/local-index.local.md`.
+Use `codex/project-map.md` to connect repository entries to affairs, projects, paths, and commands. Put private local checkout paths in `codex/local-index.local.md`.
 
 ## Registered Repositories
 
 | Alias | Repository | Visibility | Default Branch | Role | Sync Notes |
 |---|---|---|---|---|---|
-| `console` | `<https://github.com/<owner>/<repo>>` | `<public/private/internal>` | `<main>` | Collaboration console | Current repository after activation |
+| `console` | `<https://github.com/<owner>/<repo>>` | `<public/private/internal>` | `<main>` | Affairs console | Current repository after activation |
+| `<project-alias>` | `<remote URL>` | `<visibility>` | `<branch>` | `<project/source/tool>` | `<sync boundary>` |
 
 ## Permission Model
 
@@ -25,6 +26,7 @@ Do not write local checkout paths here. Put local paths in `codex/local-index.lo
 ## Rules
 
 - Public repository URLs can be recorded here.
-- Local checkout paths belong in `codex/local-index.local.md`.
+- `codex/project-map.md` records how repositories map to affairs and execution commands.
+- Private local checkout paths belong in `codex/local-index.local.md`.
 - Private source content must not be copied into this console.
 - Promote only sanitized summaries, evidence manifests, tasks, and decisions.

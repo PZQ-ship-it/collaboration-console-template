@@ -12,7 +12,7 @@ This file maps public owners and open roles to responsibilities. It may referenc
 
 ## Capability Notes
 
-- Real member capabilities should be copied only from member-approved `profile.public.md` fields.
-- Private constraints or local registration details must not appear here.
+- Real member capability entries should come from the 3-question registration or member-approved `profile.public.md` fields.
+- Private constraints, address preferences, and local registration details must not appear here.
 - Open roles are placeholders. They are not people and should not be listed as members.
 - When a real member takes a role, update `team/roster.md`, this file, and `team/open-roles.md`.

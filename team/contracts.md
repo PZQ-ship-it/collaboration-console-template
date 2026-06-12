@@ -11,17 +11,48 @@ Status: template
 - If blocked for a meaningful period, write down the blocker, what was tried, and who can decide.
 - Prefer one reviewable output per work session over vague progress.
 
+## Workspace Buckets
+
+- `inbox/`: unprocessed inputs, links, ideas, and requests.
+- `tasks/`: actionable task pool across projects and areas.
+- `projects/`: bounded projects with goals and end conditions.
+- `areas/`: long-running responsibilities without a fixed end date.
+- `calendar/`: deadlines, schedules, reviews, and time views.
+- `decisions/`: durable decisions and tradeoffs.
+- `references/`: reusable materials, sources, notes, and evidence pointers.
+- `codex/`: execution maps, automation notes, local templates, and Codex operating context.
+
 ## Write Rules
 
-- `team/`: public facts and team rules.
+- `team/`: public team facts and collaboration rules.
 - `members/<member-id>/`: that member's workspace.
 - `members/_template/`: reusable member template, not an identity.
 - `roles/<role-id>/`: unowned role workspace.
 - `views/`: reader-facing summaries.
-- `workstreams/`: execution records.
+- `workstreams/`: cross-cutting execution records or legacy single-project workstreams.
 - `handoffs/`: requests, blockers, reminders, and cross-owner transfers.
 - `risks/`: one risk per file.
-- `decisions/`: one decision per file.
+- `projects/<project-id>/`: project-specific facts, tasks, workstreams, risks, and decisions when a project needs its own local control surface.
+
+## Personal-Compatible Mode
+
+If exactly one human member is registered, the console may be used like a personal affairs platform:
+
+- The single human member is the default current operator.
+- `codex/current-operator.local.md` is optional.
+- `inbox/`, `tasks/`, `projects/`, `areas/`, `calendar/`, `decisions/`, `references/`, and `codex/project-map.md` become the primary operating surface.
+
+When multiple humans are registered, use explicit owners, handoffs, and `codex/current-operator.local.md` where needed.
+
+## Identity Registration
+
+- Registration is limited to 3 questions:
+  - `member-id`
+  - public display name or role label
+  - main responsibility or default role
+- Do not ask a separate preferred-address question during registration.
+- Optional local preferences can be added later to `members/<member-id>/registration.local.md`.
+- Open responsibilities belong in `team/open-roles.md`, not `team/roster.md`.
 
 ## Path Registration
 
@@ -30,12 +61,19 @@ Status: template
 - If the local index does not exist, create it from `codex/local-index.local.template.md`.
 - Public files may refer to local resources by alias or sanitized description, not by actual path.
 
+## Execution Map
+
+- `codex/project-map.md` maps affairs and projects to real execution environments.
+- Use it for local paths, remotes, common commands, validation commands, status, and privacy notes.
+- It can contain public remote URLs and repository-relative paths.
+- Local-only paths or private source locations still belong in `codex/local-index.local.md`.
+
 ## Repository Ownership
 
 - Repository owner, visibility, default branch, and permissions are project decisions.
 - Before creating a repository, check `codex/repository-registry.md`.
 - After creating a repository, record public metadata in `codex/repository-registry.md`.
-- Write local checkout paths only in `codex/local-index.local.md`.
+- Write local checkout paths only in `codex/local-index.local.md` unless the path is intentionally public inside `codex/project-map.md`.
 - Do not copy private repository content into this console; promote only sanitized summaries, evidence manifests, tasks, or decisions.
 
 ## Dual-Layer Registries
@@ -46,17 +84,6 @@ Status: template
 - Tag scan public layer: `codex/tag-contract.md`; local layer: `codex/tag-scan-cache.local.md` or `.json`.
 - Local layers are created from `.local.template.md` files, used for execution, and ignored by Git.
 - Before promoting anything from local to public, remove private paths, personal details, raw logs, secrets, and unconfirmed claims.
-
-## Identity Registration
-
-- New users are registered through a Codex-led question flow.
-- Codex first reads `codex/current-operator.local.md`; if there is no valid `member-id`, ask the current user.
-- Codex checks `team/roster.md` and `members/<member-id>/registration.local.md`.
-- If the member is not registered, create `members/<member-id>/` from `members/_template/`.
-- Create `members/<member-id>/registration.local.md` from `members/_template/registration.local.template.md`; the instance file is ignored by Git.
-- `member-id` should be stable, short, and not include phone numbers, student IDs, email addresses, or other sensitive identifiers.
-- `profile.public.md` may contain only member-approved public role, responsibility, capability, constraint, and collaboration preference information.
-- Open responsibilities belong in `team/open-roles.md`, not `team/roster.md`.
 
 ## Definition Of Done
 
@@ -70,6 +97,6 @@ A task is done when at least one of these is true:
 ## Escalation
 
 - Unclear task: create or update `handoffs/<target>/`.
-- Unclear dependency: update the relevant `workstreams/` record.
+- Unclear dependency: update the relevant `projects/`, `tasks/`, or `workstreams/` record.
 - Risk too high: update `risks/`.
 - Route disagreement: add or update a `decisions/` record.

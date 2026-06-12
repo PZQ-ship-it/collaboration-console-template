@@ -1,53 +1,72 @@
 # Codex Identity Registration Procedure
 
-Updated: 2026-06-10
+Updated: 2026-06-12
 Status: active
 
 ## Purpose
 
-本规程说明 Codex 如何在本工作区为新成员完成身份注册。成员只回答问题；Codex 负责创建和更新文件。
+This procedure explains how Codex registers a user in this console without turning registration into a long interview.
 
-## Gate
+Registration is public-first and should take no more than 3 questions. Private preferences are optional and can be added later.
 
-Codex 在处理本工作区任何问题前先执行：
+## Operator Gate
 
-1. 读取 `codex/current-operator.local.md`。
-2. 若没有有效 `Member ID`，询问当前使用者希望使用的 `member-id`。
-3. 检查 `team/roster.md` 是否已有该 `member-id`；`team/open-roles.md` 中的 role 不算成员注册。
-4. 检查 `members/<member-id>/registration.local.md` 是否存在。
-5. 若缺少本地注册文件，提醒成员先完成注册。
+Before editing member-specific files, Codex determines the current operator:
+
+1. If `codex/current-operator.local.md` exists and has a valid `Member ID`, use it.
+2. Otherwise, inspect `team/roster.md`.
+3. If exactly one human member is registered, use that member by default.
+4. If multiple human members are registered and no local operator is set, ask for the current `member-id`.
+5. Open roles in `team/open-roles.md` are not valid operators.
 
 ## Registration Interview
 
-Codex 只问完成注册所需的问题：
+Ask at most these 3 questions:
 
-- 希望使用的 `member-id`。
-- 可公开的团队显示名或角色标签。
-- 可公开的主要职责。
-- 可公开的编辑边界。
-- 当前工作重点。
-- 可本地记录但不公开的称呼、时间窗口、协作偏好或约束。
+1. What `member-id` should this person use?
+2. What public display name or role label should appear in team files?
+3. What is this person's main responsibility or default role?
 
-不要要求成员提供手机号、学号、邮箱、密码、token、私人关系称呼或其它敏感身份标识。
+Do not ask a separate "preferred address" question. If a user cares about address style, record it later as optional local/private context.
+
+Do not ask for phone numbers, student IDs, email addresses, passwords, tokens, private relationship labels, or other sensitive identifiers.
 
 ## File Creation
 
-注册时 Codex 执行：
+For a new member, Codex:
 
-1. 从 `members/_template/` 创建 `members/<member-id>/` 的公开工作台文件。
-2. 从 `members/_template/registration.local.template.md` 创建 `members/<member-id>/registration.local.md`。
-3. 确认 `members/<member-id>/registration.local.md` 被 `.gitignore` 隔离。
-4. 只把成员确认可公开的字段写入：
+1. Creates `members/<member-id>/` from `members/_template/`.
+2. Updates public fields in:
    - `members/<member-id>/profile.public.md`
    - `members/<member-id>/current.md`
    - `members/<member-id>/next-actions.md`
    - `team/roster.md`
    - `team/roles-and-capabilities.md`
-5. 如需记录当前操作者，创建或更新 `codex/current-operator.local.md`。
+3. Optionally creates `members/<member-id>/registration.local.md` from `members/_template/registration.local.template.md` only when local/private preferences are needed.
+4. Confirms any local registration file is ignored by Git.
+
+## Public Fields
+
+Public registration should capture only:
+
+- `member-id`
+- public display name or role label
+- main responsibility or default role
+- public edit boundary if needed
+
+Everything else is optional and local-only.
+
+## Single-Person Mode
+
+When there is exactly one human member:
+
+- Codex can proceed without `codex/current-operator.local.md`.
+- The single human member is the default owner for personal inbox/tasks/projects unless a file states otherwise.
+- This console can act as a personal affairs platform while still retaining team-ready structure.
 
 ## Commit Boundary
 
-可提交：
+Can be committed:
 
 - `members/_template/registration.local.template.md`
 - `team/open-roles.md`
@@ -60,7 +79,7 @@ Codex 只问完成注册所需的问题：
 - `team/roster.md`
 - `team/roles-and-capabilities.md`
 
-不可提交：
+Must not be committed:
 
 - `codex/current-operator.local.md`
 - `members/<member-id>/registration.local.md`
@@ -68,7 +87,7 @@ Codex 只问完成注册所需的问题：
 - `members/<member-id>/profile.private.md`
 - `members/<member-id>/private/`
 
-提交前运行：
+Verification:
 
 ```powershell
 git check-ignore -v codex/current-operator.local.md members/<member-id>/registration.local.md
