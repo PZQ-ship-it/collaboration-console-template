@@ -1,0 +1,47 @@
+# OS/editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+
+# Runtime and dependency noise
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Local-only files
+.env
+.env.*
+!.env.example
+*.local
+*.local.md
+*.tmp
+*.log
+
+# Local identity / operator context for Codex.
+# Codex may read these files when present, but they must never be committed.
+codex/current-operator.local.md
+codex/current-operator.private.md
+codex/local-index.local.md
+codex/local-index.private.md
+codex/evidence.local.md
+codex/evidence.private.md
+codex/runtime.local.md
+codex/runtime.private.md
+codex/source-sync.local.md
+codex/source-sync.private.md
+codex/tag-scan-cache.local.md
+codex/tag-scan-cache.local.json
+codex/tag-scan-cache.private.md
+codex/tag-scan-cache.private.json
+members/*/registration.local.md
+members/*/registration.private.md
+members/*/registration.local.template.md
+!members/_template/registration.local.template.md
+members/*/identity.local.md
+members/*/profile.private.md
+members/*/identity.private.md
+members/*/private/
