@@ -1,6 +1,6 @@
 # Project Map
 
-Updated: 2026-06-12
+Updated: 2026-07-12
 Status: template
 
 This file maps affairs, projects, areas, workflows, and references to execution environments Codex or team members can actually use.
@@ -19,6 +19,8 @@ Each entry should include as many of these fields as useful:
 - `Related Skills`: optional Codex skills or workflows.
 - `Status`: active / paused / archived / unknown.
 - `Notes`: privacy boundary, source boundary, validation caveats.
+- `Related Tasks`: task cards under `tasks/graph/`.
+- `Work Traces`: report-ready traces under `reports/work-traces/`.
 
 Local-only paths, private source locations, and machine-specific details belong in `codex/local-index.local.md`.
 
@@ -34,3 +36,5 @@ Local-only paths, private source locations, and machine-specific details belong 
 - `Related Skills`: `codex-consensus-plan`, `human-ai-async-work-planner`
 - `Status`: template
 - `Notes`: Replace this entry after activation. In single-person mode, this map can be used like a personal execution map.
+- `Related Tasks`: `tasks/graph/<task-id>.md`
+- `Work Traces`: `reports/work-traces/<project-id>/`

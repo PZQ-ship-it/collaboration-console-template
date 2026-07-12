@@ -1,6 +1,6 @@
 # Pre-Push Checklist
 
-Updated: 2026-06-12
+Updated: 2026-07-12
 Status: template
 
 ## Required Checks
@@ -14,6 +14,10 @@ Status: template
 - [ ] Scan for source-project names or historical project facts if this template was forked from another console.
 - [ ] Confirm public-facing files use neutral owner labels unless real member names are intentionally approved.
 - [ ] Confirm assets are sanitized copies, not raw private source dumps.
+- [ ] Confirm `tasks/graph/*.md` contains no source-instance task data in a reusable template.
+- [ ] Confirm `reports/work-traces/` contains no source-instance traces or raw logs.
+- [ ] Confirm workflow scripts contain no project-specific IDs, names, or inference branches.
+- [ ] If frontend support is intentionally excluded, scan for dashboard/UI runtime files and references.
 - [ ] Confirm `codex/current-operator.local.md` is not tracked.
 - [ ] Confirm `codex/local-index.local.md` is not tracked.
 - [ ] Confirm `codex/evidence.local.md`, `codex/runtime.local.md`, `codex/source-sync.local.md`, and `codex/tag-scan-cache.local.*` are not tracked.
@@ -41,6 +45,20 @@ rg -n "<project-name-regex>|<org-name-regex>|<repo-name-regex>|<event-name-regex
 ```
 
 Expected result: no matches outside the intentional scan command.
+
+## Workflow Smoke Check
+
+If task workflows or the scanner changed, create temporary task fixtures outside the repository and run:
+
+```powershell
+python codex/workflows/scripts/task_graph_scan.py `
+  --tasks-dir <fixture-dir> `
+  --output <temporary-report> `
+  --classification-review-output <temporary-review> `
+  --today 2026-01-01
+```
+
+Check that valid dependencies pass, missing dependencies fail, and no temporary fixture or generated report remains in the repository.
 
 ## Suggested Public Repo Setup
 

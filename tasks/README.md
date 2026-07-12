@@ -1,41 +1,40 @@
 # Tasks
 
-Updated: 2026-06-12
+Updated: 2026-07-12
 Status: template
 
 ## Purpose
 
 Use this folder for actionable work across projects and areas.
 
-Tasks should be small enough that an owner can decide what to do next.
+Tasks should be small enough that an operator or owner can decide what to do next. Use machine-readable task cards when dependencies, scheduling, evidence, or cross-session tracking matter.
 
 ## Suggested Layout
 
 ```text
 tasks/
   README.md
-  graph/        # optional task nodes or dependency records
+  task.template.md
+  graph/        # machine-readable task cards only
+  graph-view.md # generated, read-only summary
+  workload-classification-review.md # optional generated review
 ```
 
-## Task Record Shape
+## Machine-Readable Tasks
 
-```markdown
-# Task: <title>
+Copy `tasks/task.template.md` into `tasks/graph/<task-id>.md`, then follow:
 
-Updated: YYYY-MM-DD
-Status: pending | in-progress | blocked | done
-Owner: <member-id or role-id>
-Project/Area: <optional>
+- `codex/workflows/task-state-contract.md`
+- `codex/workflows/workload-scheduling-contract.md`
 
-## Outcome
+Generate views with:
 
-<what done means>
-
-## Next Action
-
-- [ ] <next concrete action>
-
-## References
-
-- <repo-relative path>
+```powershell
+python codex/workflows/scripts/task_graph_scan.py `
+  --output tasks/graph-view.md `
+  --classification-review-output tasks/workload-classification-review.md
 ```
+
+`tasks/graph/` must contain task cards only; keep README and template files one level above so the scanner does not parse them as tasks.
+
+Use `owner` for team routing when needed. Use `workload_class` to describe whether the next bottleneck is human attention, AI execution, co-design, or an external wait.

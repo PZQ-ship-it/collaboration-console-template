@@ -1,6 +1,6 @@
 # Collaboration Contracts
 
-Updated: 2026-06-12
+Updated: 2026-07-12
 Status: template
 
 ## Working Rules
@@ -93,6 +93,15 @@ A task is done when at least one of these is true:
 - There is a human-confirmed decision record.
 - There is shareable evidence.
 - There is a template or interface sufficient for the next owner.
+
+For machine-readable task cards, also follow `codex/workflows/task-state-contract.md`: `done` requires human evidence or high-confidence Codex evidence, and human-gated tasks cannot be closed from derived evidence alone.
+
+## Workload And Trace Rules
+
+- `owner` answers who is responsible; `workload_class` answers what currently limits progress.
+- Only confirmed workload classifications enter formal action queues.
+- Cross-session or reportable work should link a task card in `tasks/graph/` with a trace in `reports/work-traces/`.
+- Long-running AI work follows `codex/workflows/long-running-ai-writeback-contract.md`.
 
 ## Escalation
 

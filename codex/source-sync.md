@@ -1,6 +1,6 @@
 # Source Sync
 
-Updated: 2026-06-12
+Updated: 2026-07-12
 Status: template
 
 ## Purpose
@@ -20,6 +20,8 @@ Private source paths and local sync logs belong in `codex/source-sync.local.md`.
 - Cross-owner handoffs.
 - Sanitized evidence manifests.
 - Decisions with public rationale and impact.
+- Task-state changes with minimum evidence and report-useful work traces.
+- Reusable workflow contracts and scripts after project-specific rules are removed.
 - Reference summaries and source links when safe.
 
 ## What Not To Sync
@@ -30,15 +32,17 @@ Private source paths and local sync logs belong in `codex/source-sync.local.md`.
 - Secrets, tokens, passwords, cookies, private endpoints, or credentials.
 - Private member registration details.
 - Unconfirmed inferences presented as facts.
+- Generated dashboard fixtures, UI build artifacts, or runtime data unless the activated console explicitly owns that frontend.
 
 ## Suggested Workflow
 
 1. Update the private or local source of truth if one exists.
 2. Extract only the public collaboration summary.
 3. Route the result into `inbox/`, `tasks/`, `projects/`, `areas/`, `calendar/`, `references/`, `team/`, `decisions/`, `risks/`, or `handoffs/`.
-4. Update `views/` from those facts.
-5. Update `codex/project-map.md` if the work gains a stable execution entry.
-6. Scan for private material before committing.
+4. Update task cards and work traces when state or reportable evidence changed.
+5. Update `views/` from those facts.
+6. Update `codex/project-map.md` if the work gains a stable execution entry.
+7. Scan for private material before committing.
 
 ## Local Companion
 

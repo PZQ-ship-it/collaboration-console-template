@@ -13,6 +13,12 @@ Owner: <member-id or role-id>
 - <priority 1>
 - <priority 2>
 
+## Status And Next Action
+
+- Current state: <fact>
+- Next action: <concrete action>
+- Blocker: none | <named blocker>
+
 ## Deliverables
 
 - <deliverable>
@@ -20,6 +26,12 @@ Owner: <member-id or role-id>
 ## Risks
 
 - <risk or link to risks/>
+
+## Evidence And Trace
+
+- Task cards: `tasks/graph/<task-id>.md`
+- Work traces: `reports/work-traces/<project-id>/`
+- Decisions: `decisions/`
 
 ## Execution
 

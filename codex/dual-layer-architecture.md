@@ -1,6 +1,6 @@
 # Dual-Layer Architecture
 
-Updated: 2026-06-12
+Updated: 2026-07-12
 Status: active
 
 ## Purpose
@@ -13,7 +13,11 @@ The public layer supports single-person operation, team collaboration, and multi
 
 | Domain | Public File | Local Template | Local Instance |
 |---|---|---|---|
-| Affairs index | `INDEX.md`, `inbox/`, `tasks/`, `projects/`, `areas/`, `calendar/`, `references/` | none | none |
+| Affairs index | `INDEX.md`, `inbox/`, `tasks/`, `projects/`, `areas/`, `calendar/`, `references/`, `reports/` | none | none |
+| Task governance | `tasks/graph/*.md`, `codex/workflows/task-state-contract.md`, generated task views | none | none |
+| Work traces | `reports/work-traces/`, `reports/templates/` | none | none |
+| Automation contracts | `codex/workflows/`, reusable scripts | none | none |
+| Tool routing | `codex/tool-registry.md` | `codex/local-index.local.template.md` | `codex/local-index.local.md` |
 | Execution map | `codex/project-map.md` | `codex/local-index.local.template.md` | `codex/local-index.local.md` |
 | Current operator | `team/roster.md` | `codex/current-operator.local.example.md` | `codex/current-operator.local.md` |
 | Member registration | `members/<id>/profile.public.md` | `members/_template/registration.local.template.md` | `members/<id>/registration.local.md` |
@@ -36,6 +40,7 @@ The public layer supports single-person operation, team collaboration, and multi
 - Use repository-relative paths, public remote URLs, sanitized facts, public rules, and reviewable evidence.
 - Commit and push public layer files.
 - Use `codex/project-map.md` for shareable execution routing.
+- Store only sanitized task state, evidence pointers, traces, contracts, and generic scripts.
 - Do not include private local paths, device-private details, raw source paths, personal private constraints, tokens, credentials, or caches.
 
 ## Local Layer
@@ -50,4 +55,4 @@ The public layer supports single-person operation, team collaboration, and multi
 1. Record raw path, runtime, scan, or private context in the local layer.
 2. Extract only the public conclusion.
 3. Ask the relevant member to confirm if the detail is sensitive or ambiguous.
-4. Write only sanitized repo-relative facts, evidence, and state into the public layer.
+4. Write only sanitized repo-relative facts, evidence, state, traces, and reusable workflow logic into the public layer.

@@ -1,14 +1,14 @@
 # Collaboration Console Template
 
 Status: template
-Updated: 2026-06-12
+Updated: 2026-07-12
 Scope: generic collaboration affairs platform
 
 ## Role
 
 This repository is a reusable collaboration affairs platform. It can serve a single person, a small team, or a multi-project group.
 
-It keeps the useful mechanics from the original console: public/private layering, lightweight member registration, role placeholders, multi-project routing, tasks, areas, calendar views, handoffs, risks, decisions, evidence manifests, runtime notes, source sync rules, tag contracts, and repository registry.
+It keeps the useful mechanics from the original console: public/private layering, lightweight member registration, role placeholders, multi-project routing, machine-readable task graphs, human/AI workload routing, report-ready work traces, long-running AI writeback, handoffs, risks, decisions, evidence manifests, runtime notes, source sync rules, tool routing, skill storage sync, tag contracts, and repository registry.
 
 It intentionally contains no source project facts, team facts, local paths, upstream documents, credentials, private contacts, or historical decisions from the original project.
 
@@ -20,7 +20,8 @@ It intentionally contains no source project facts, team facts, local paths, upst
 4. Use `inbox/`, `tasks/`, `projects/`, `areas/`, `calendar/`, `decisions/`, `references/`, and `codex/project-map.md` as the main operating surface.
 5. Fill `team/charter.md`, `team/milestones.md`, `team/roles-and-capabilities.md`, and `views/global.md` when team-level coordination matters.
 6. Put concrete execution work into `tasks/`, `projects/`, `workstreams/`, `handoffs/`, `risks/`, and `decisions/`.
-7. Run the privacy scan from `codex/pre-push-checklist.md` before publishing.
+7. For cross-session work, create a task from `tasks/task.template.md` and maintain a trace under `reports/work-traces/`.
+8. Run the privacy scan from `codex/pre-push-checklist.md` before publishing.
 
 ## Modes
 
@@ -54,6 +55,11 @@ When multiple humans are registered, use explicit owners, `handoffs/`, `team/ope
 - Evidence, runtime, source sync, and tag-scan registries.
 - Member roster and open-role separation.
 - Workstream, handoff, risk, and decision records.
+- Task-state, evidence, dependency, and workload contracts.
+- A dependency-free task graph scanner with generated action views.
+- Report-ready work traces and a generic status-update template.
+- Long-running AI writeback and reusable skill synchronization contracts.
+- A public tool-routing registry with local-only execution details.
 - Codex maintenance workspace.
 - Pre-push checklist for privacy and project-name leakage.
 
@@ -63,12 +69,15 @@ When multiple humans are registered, use explicit owners, `handoffs/`, `team/ope
 - No real member names, private constraints, registration files, or local operator files.
 - No upstream document content, private repository paths, exported docs, local asset paths, logs, secrets, tokens, or API keys.
 - No organization-specific GitHub migration plan.
+- No dashboard, frontend runtime, daily-snapshot generator, schedule fixture, or UI-specific schema.
 
 ## Entry Points
 
 - `INDEX.md`: public path index and current truth.
 - `inbox/`: unprocessed inputs.
 - `tasks/`: actionable task pool.
+- `tasks/task.template.md`: machine-readable task template.
+- `reports/`: work traces and status-update templates.
 - `projects/`: bounded projects.
 - `areas/`: long-running responsibilities.
 - `calendar/`: deadlines, schedules, and reviews.
@@ -96,6 +105,9 @@ When multiple humans are registered, use explicit owners, `handoffs/`, `team/ope
 - `codex/runtime-requirements.md`: shareable runtime requirements.
 - `codex/source-sync.md`: source sync policy.
 - `codex/tag-contract.md`: public tag contract.
+- `codex/tool-registry.md`: approved tool and skill routing template.
+- `codex/workflows/`: task state, workload, trace, long-running AI, and skill sync contracts.
+- `codex/workflows/scripts/task_graph_scan.py`: task graph validator and view generator.
 - `codex/pre-push-checklist.md`: publication checklist.
 
 ## Update Policy
@@ -112,3 +124,5 @@ When multiple humans are registered, use explicit owners, `handoffs/`, `team/ope
 - Local runtime details stay in `codex/runtime.local.md`.
 - Private upstream sync details stay in `codex/source-sync.local.md`.
 - Tag scan cache stays in `codex/tag-scan-cache.local.md` or `.json`.
+- Task state belongs in `tasks/graph/*.md`; generated views do not create new facts.
+- Report-useful execution evidence belongs in `reports/work-traces/`.

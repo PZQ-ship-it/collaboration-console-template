@@ -1,7 +1,7 @@
 # Collaboration Console Public Index
 
 Status: template
-Updated: 2026-06-12
+Updated: 2026-07-12
 
 ## Purpose
 
@@ -18,6 +18,7 @@ Do not write private local paths, raw asset paths, secrets, credentials, sensiti
 - `calendar/`: deadlines, schedules, reviews, and time views.
 - `decisions/`: durable decisions and tradeoffs.
 - `references/`: reusable materials, notes, and source context.
+- `reports/`: report-ready work traces and status-update templates.
 - `codex/project-map.md`: map from affairs/projects to execution environments.
 
 ## Collaboration Files
@@ -48,6 +49,13 @@ Do not write private local paths, raw asset paths, secrets, credentials, sensiti
 - `codex/repository-registry.md`: public repository registry.
 - `codex/tag-contract.md`: public tag contract.
 - `codex/pre-push-checklist.md`: publication checklist.
+- `codex/tool-registry.md`: approved capability routing and safety boundaries.
+- `codex/workflows/task-state-contract.md`: task states, evidence, and scanner boundary.
+- `codex/workflows/workload-scheduling-contract.md`: human/AI/co-design/wait routing.
+- `codex/workflows/reporting-trace-contract.md`: execution trace rules.
+- `codex/workflows/long-running-ai-writeback-contract.md`: durable progress cadence and time boundary.
+- `codex/workflows/skill-storage-sync-contract.md`: global/storage skill parity rules.
+- `codex/workflows/scripts/task_graph_scan.py`: generated task views and graph validation.
 
 ## Current Public Truth
 
@@ -59,6 +67,7 @@ Do not write private local paths, raw asset paths, secrets, credentials, sensiti
 - No external repository relationship is assumed.
 - No upstream private source is assumed.
 - No evidence asset is assumed.
+- No frontend runtime or dashboard is included.
 
 ## Local Path Policy
 
@@ -76,6 +85,8 @@ Do not write private local paths, raw asset paths, secrets, credentials, sensiti
 - [ ] Fill `codex/project-map.md` with the first execution entry.
 - [ ] Capture unprocessed inputs in `inbox/`.
 - [ ] Add at least one active `tasks/` item or `projects/<project-id>/`.
+- [ ] Use `tasks/task.template.md` for work that needs dependencies, evidence, or cross-session state.
+- [ ] Create a work trace for non-trivial execution that will need future reporting.
 - [ ] Update `team/charter.md` only if shared mission context is needed.
 - [ ] Add decisions and risks as they become real.
 - [ ] Run the scan in `codex/pre-push-checklist.md`.

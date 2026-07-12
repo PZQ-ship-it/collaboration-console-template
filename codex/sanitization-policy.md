@@ -1,6 +1,6 @@
 # Sanitization Policy
 
-Updated: 2026-06-12
+Updated: 2026-07-12
 Status: template
 
 ## Public Console May Contain
@@ -11,6 +11,8 @@ Status: template
 - Sanitized route, risk, decision, schedule, and handoff summaries.
 - Public technical judgments.
 - Shareable templates and evidence manifests.
+- Machine-readable task cards and report-ready work traces after source-instance details are removed.
+- Generic workflow contracts, tool routes, and scripts without project-specific inference branches.
 - Repository-relative paths and public remote URLs.
 - Intentionally shared execution entries in `codex/project-map.md`.
 
@@ -23,6 +25,7 @@ Status: template
 - Tokens, API keys, passwords, secrets, cookies, private endpoints, or credentials.
 - Unconfirmed member personal information.
 - Private registration files or private member notes.
+- Source-instance task cards, work traces, generated runtime data, and raw logs copied into a reusable template.
 
 ## Local-Only Homes
 
@@ -41,3 +44,5 @@ Status: template
 - Check that unconfirmed claims are marked pending.
 - Check that private local layer files are ignored by Git.
 - Check that single-person mode still works without local operator context.
+- Check workflow scripts for source-project names, IDs, paths, and hard-coded special cases.
+- Check that work traces link to approved artifacts instead of copying bulky or private material.

@@ -1,6 +1,6 @@
 # Public Export Map
 
-Updated: 2026-06-12
+Updated: 2026-07-12
 Status: template
 
 ## Purpose
@@ -17,6 +17,7 @@ This file describes what can be promoted from private or local sources into the 
 | `areas/` | Long-running responsibilities | Standards, recurring actions, watchlists |
 | `calendar/` | Deadlines and reviews | Explicit dates, public commitments |
 | `references/` | Source notes and reusable context | Prefer summaries and links |
+| `reports/work-traces/` | Report-ready execution trace | No raw private logs or bulky artifacts |
 | `team/` | Goals, roles, collaboration rules | Public facts only |
 | `members/` | Member-approved public profiles | No private identity data |
 | `roles/` | Unowned responsibilities | Not real people |
@@ -28,6 +29,7 @@ This file describes what can be promoted from private or local sources into the 
 | `evidence/` | Sanitized evidence | Repo-relative paths only |
 | `codex/project-map.md` | Execution routing | No private local-only paths |
 | `codex/` | Automation and policy | No private cache |
+| `codex/workflows/` | Reusable contracts and scripts | Remove source-specific assumptions and data |
 
 ## Promotion Rules
 

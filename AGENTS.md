@@ -17,6 +17,9 @@
 - 先识别当前事项属于 `inbox`、`tasks`、`projects`、`areas`、`calendar`、`decisions`、`references`、`team`、`members` 还是 `codex`。
 - 需要连接实际执行环境时，优先查看和维护 `codex/project-map.md`。
 - 新输入如果去向不明，先放 `inbox/`；可执行动作放 `tasks/`；有目标和结束条件的放 `projects/`；长期责任放 `areas/`。
+- 对开始、推进或办结的非平凡事务，先检查 `tasks/graph/*.md`、项目 `INDEX.md`、`codex/project-map.md` 和相关状态文件；需要跨会话追踪时创建或更新任务卡。
+- 任务状态和最小证据按 `codex/workflows/task-state-contract.md` 维护；人类、AI、共设计和外部等待分类按 `codex/workflows/workload-scheduling-contract.md` 维护。
+- 产生未来汇报会用到的状态、证据、解释、风险或下一步时，按 `codex/workflows/reporting-trace-contract.md` 写入 `reports/work-traces/`。
 
 ## Identity Gate
 
@@ -59,7 +62,14 @@
 - `team/`、`projects/`、`tasks/`、`decisions/`、`risks/` 是公共事实层，修改时要写清依据和影响。
 - `views/` 是汇总层，事实来源必须能追溯，不要在视图里创造新事实。
 - `codex/` 保存自动化、同步说明、执行地图和本地模板。
+- `tasks/graph/*.md` 是任务状态源；`tasks/graph-view.md` 和 workload review 是生成视图，不应在其中创造事实。
 - 冲突或不确定时标为 `待确认`，不要猜测覆盖。
+
+## Long-Running AI Work
+
+- 对预计超过 60 分钟的非平凡 AI 工作，先确认任务登记，并按 `codex/workflows/long-running-ai-writeback-contract.md` 定期写回进度。
+- AI 运行时间、计划时间块和人类实际投入必须分开；未经人类明确确认，不得写入其 `time_spent_minutes`。
+- 创建、安装或更新可复用 skill 时，按 `codex/workflows/skill-storage-sync-contract.md` 同步全局安装与已登记存储仓库，并做文件级一致性验证。
 
 ## Safety
 
@@ -71,4 +81,5 @@
 ## Validation
 
 - 新增或修改后至少运行一次文本扫描，检查是否误带具体项目名、本地绝对路径或私密字段。
+- 修改任务图或扫描器后，使用独立 fixture 运行 `codex/workflows/scripts/task_graph_scan.py`，验证依赖、分类和生成视图。
 - 发布前按 `codex/pre-push-checklist.md` 执行最小检查。
